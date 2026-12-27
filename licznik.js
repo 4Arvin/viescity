@@ -9,5 +9,23 @@
     var app = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches || navigator.standalone;
     var skad = ''; try { skad = document.referrer ? new URL(document.referrer).origin : ''; } catch (e) { }
     fetch('https://milia-orbit.com/api/hit', { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify({ g: app ? 'i' : 'b', r: skad }) }).catch(function () { });
+    czas();
   } catch (e) { }
+  // Czas gry: tylko sekundy samej gry (nie menu, pauza, ukryta karta ani 3 minuty bez ruchu).
+  // Numer sesji jest losowy, żyje do zamknięcia gry i nie jest nigdzie zapisywany na urządzeniu.
+  function czas() {
+    var s, wyslane, prog, dzien, id, ruch = Date.now(), b = document.body.classList, dzis = function () { return new Date().toDateString(); };
+    function nowa() { s = wyslane = 0; prog = 30; dzien = dzis(); id = Array.from(crypto.getRandomValues(new Uint8Array(6)), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+    function wyslij() { if (s > wyslane && navigator.sendBeacon('https://milia-orbit.com/api/hit', JSON.stringify({ t: id, s: s }))) wyslane = s; }
+    nowa();
+    ['pointerdown', 'pointermove', 'touchmove', 'keydown'].forEach(function (e) { addEventListener(e, function () { ruch = Date.now(); }, { passive: true, capture: true }); });
+    setInterval(function () {
+      if (document.hidden || b.contains('load') || b.contains('menu') || b.contains('over')) return;
+      if (Date.now() - ruch > 180e3 && !Array.from(navigator.getGamepads ? navigator.getGamepads() : []).some(Boolean)) return;
+      if (dzis() !== dzien) { wyslij(); nowa(); }
+      if (++s >= prog) { wyslij(); prog = s < 60 ? 60 : s < 180 ? s + 60 : s + 300; }
+    }, 1000);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) wyslij(); });
+    addEventListener('pagehide', wyslij);
+  }
 })();

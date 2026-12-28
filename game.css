@@ -73,3 +73,20 @@ body.freed #top button{box-shadow:0 0 0 2px var(--o)}
 #fbf{width:min(94vw,560px)}#fbi{margin:0 0 10px;font-size:14px;font-weight:500}#fbx{width:100%;resize:vertical;font:inherit;font-weight:500;color:#fff;background:#120a20;border:2px solid #7a5bb0;border-radius:12px;padding:10px 12px;user-select:text;-webkit-user-select:text;touch-action:auto}#fbo{min-height:22px;margin:6px 0 0;color:#ffe08a;font-size:15px}#pause .fbb{grid-column:1/-1;background:none;border:2px solid rgba(255,255,255,.35)}
 @media (max-height:460px){#fbi{font-size:12.5px;margin-bottom:6px}#fbx{height:78px}#fbf .row{margin-top:4px}}
 @media (orientation:portrait) and (max-width:700px){.touch #hud,.touch #orion{--st:calc(env(safe-area-inset-top,0px) + 74px)}.touch #top{left:var(--sl);justify-content:space-between}.touch.driving #acts{bottom:calc(var(--sb) + 178px)}}
+/* 2.0.9: pion na telefonie. Rozmowa nad przyciskami, pytania do Oriona na całą szerokość, napisy nie wchodzą na mapę ani na siebie */
+.touch #acts{pointer-events:none}.touch #acts button{pointer-events:auto}
+@media (orientation:portrait) and (max-width:700px){
+.touch #talk{width:max-content;max-width:min(92vw,520px);padding:8px 14px;font-size:15px;line-height:1.3}
+.touch #acts{left:calc(var(--sl) + 154px);right:var(--sr);bottom:calc(var(--sb) + 18px);transform:none;flex-wrap:wrap-reverse;gap:8px;white-space:normal}
+.touch.driving #acts{left:var(--sl)}
+.touch #ask{--st:calc(env(safe-area-inset-top,0px) + 74px);left:var(--sl);right:var(--sr);width:auto;top:calc(var(--st) + clamp(108px,17vmin + 40px,190px) + 34px)}.touch #qs{grid-template-columns:1fr 1fr}.touch.asking #goal,.touch.asking #arrow{opacity:0}
+.touch #tell{top:calc(var(--st) + clamp(108px,17vmin + 40px,190px) + 112px + var(--zj,0px));transform:translate(-50%,0)}.touch #tell.in{animation-name:popg}.touch #tell b{font-size:26px}.touch.fly #tell b{font-size:23px}.touch #tell b.dlugi{font-size:min(4.5vw,18px);line-height:1.2}.touch #tell span{display:block;font-size:14px;line-height:1.25}.touch:not(.fly):has(#tell.in) #coach{opacity:0}
+.touch #notes{right:var(--sr);top:53%;font-size:15px}.touch.fly #alt{top:var(--st);transform:none;right:var(--sr);padding-right:16px}.touch #altv{font-size:27px}.touch #alts{font-size:13px}.touch #altbar{top:0;bottom:-84px}
+.touch.fly #notes{top:calc(var(--st) + 54px);right:calc(var(--sr) + 16px);width:128px;font-size:14px;line-height:1.25}
+#mapbar{flex-wrap:wrap}#mapt{flex:1 0 100%}#mapbar button{flex:1 1 auto;padding:11px 12px}}
+@keyframes popg{0%{transform:translate(-50%,0) scale(.8)}60%{transform:translate(-50%,0) scale(1.05)}}
+@media (orientation:portrait) and (max-width:700px) and (max-height:719px){
+.touch #talk{font-size:13px;line-height:1.3;padding:5px 12px 6px}.touch #talk b{display:inline;font-size:13px;margin-right:6px}.touch #talk b::after{content:":"}
+.touch #acts button{min-height:40px;padding:5px 12px;font-size:14px}.touch.driving #acts{bottom:calc(var(--sb) + 166px)}
+.touch #coach{padding:5px 14px 7px;max-width:94vw}.touch #coach p{font-size:16px;margin:0}.touch #coach span{font-size:13px;display:block;line-height:1.25}.touch #coach small{font-size:11px}
+.touch.fly:has(#tell.in) #coach:not(.pilne),.touch:not(.fly):has(#talk.in) #coach{opacity:0}}

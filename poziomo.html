@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><title>Czajków: VieśCity</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#1b0f2e"><meta name="robots" content="noindex">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="icon" href="icon.png">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#120a20;touch-action:none;overscroll-behavior:none}
+iframe{position:fixed;left:0;top:0;width:100%;height:100%;border:0;display:block}
+/* Telefon w pionie: gra leży na boku. Gdy ekran sam się obróci, ramka wraca do zwykłego położenia bez wczytywania od nowa. */
+@media (orientation:portrait){iframe{--h:calc(100vh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));left:100%;top:env(safe-area-inset-top,0px);width:var(--h);height:100vw;transform-origin:0 0;transform:rotate(90deg)}
+@supports (height:100dvh){iframe{--h:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}}
+</style></head>
+<body><script>
+var f=document.createElement('iframe');f.title='Gra VieśCity';f.allow='autoplay; fullscreen; microphone; gamepad; screen-wake-lock';
+f.src='./'+(/^#s=[0-9a-f]{12}$/.test(location.hash)?location.hash:'');f.onload=function(){f.contentWindow.focus()};document.body.append(f);
+</script></body></html>

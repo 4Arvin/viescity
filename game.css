@@ -28,6 +28,7 @@ button,select,input{font:inherit;color:inherit}button{cursor:pointer;border:0;bo
 /* Pion: gra nigdy nie może zasłaniać się prośbą o obrót, bo np. przeglądarka Facebooka nie obraca się i nie daje pełnego ekranu */
 #turn{display:none;margin:12px 0 0;font-size:14px;font-weight:600;line-height:1.35;color:#ffe08a}.nofs #full{display:none}
 @media (orientation:portrait) and (max-width:700px){.touch #turn{display:block}}
+#obr{display:none;margin-top:8px;background:var(--o);color:#1b0f2e}#obr:disabled{opacity:.6}@media (orientation:portrait){.touch #obr{display:block;width:100%}}.obrot #turn,.obrot #obr{display:inline-block}.obrot #turn{margin:6px 10px 0 0;font-size:13px}.obrot #obr{margin-top:6px;min-height:36px;padding:4px 12px;font-size:13px;background:rgba(255,255,255,.14);color:#fff}
 @media (display-mode:browser){html:not(:fullscreen) .touch #full{background:var(--o);color:#1b0f2e;font-weight:800}}
 @media (max-height:460px){.logo h1{font-size:62px}#targets small{display:none}#targets{gap:4px}#targets button{min-height:36px;padding:4px 12px}#go{min-height:46px}.mcol h2{margin-bottom:4px}.row{margin-top:7px}.small button{min-height:36px}.card{padding:14px 18px}.card label{min-height:42px}#talk{font-size:14px;padding:7px 12px;bottom:calc(var(--sb) + 58px);width:44vw}.pause .col{grid-template-columns:1fr 1fr}#pause .col{grid-template-columns:1fr 1fr}#tell{top:31%}}
 @media (max-width:700px){#menu{flex-direction:column;gap:18px}.mcol{width:min(92vw,440px)}.cols{grid-template-columns:1fr}}@media (prefers-reduced-motion:reduce){*{animation:none!important}}

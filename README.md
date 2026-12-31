@@ -1,6 +1,6 @@
 # Czajków: VieśCity
 
-Skok ze spadochronem i jazda po Czajkowie i Kraszewicach. Gra w przeglądarce i na Androida, po polsku.
+Skok ze spadochronem i jazda po Czajkowie, Kraszewicach, Grabowie nad Prosną i wsiach po drodze. Gra w przeglądarce i na Androida, po polsku.
 
 - Zagraj: https://viescity.milia-orbit.com
 - Wersje, instalacja i zasady: https://milia-orbit.com/viescity
@@ -9,5 +9,5 @@ To gotowa gra, nie kod źródłowy do dalszego użycia. Źródła danych i licen
 
 ---
 
-A parachute jump and a drive around two real Polish villages. Browser and Android game, in Polish.
+A parachute jump and a drive around real Polish villages and the small town of Grabów nad Prosną. Browser and Android game, in Polish.
 Data sources and third-party licences are listed in the game under "Jak grać".

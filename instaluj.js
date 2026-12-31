@@ -24,7 +24,7 @@
     var kroki = wApce ? ['Jesteś w przeglądarce wbudowanej w inną aplikację.', 'Dotknij menu w rogu i wybierz „Otwórz w ' + (ios ? 'Safari' : 'Chrome') + '”.', 'Tam dotknij „Zainstaluj” jeszcze raz.']
       : ios ? ['Otwórz tę stronę w Safari.', 'Dotknij ikony „Udostępnij”.', 'Wybierz „Do ekranu początkowego”, a potem „Dodaj”.']
       : ['Otwórz menu przeglądarki (trzy kropki albo trzy kreski).', 'Wybierz „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.', 'Potwierdź. Ikona VieśCity pojawi się na telefonie.'];
-    okno.innerHTML = '<div class="card"><h2>Zainstaluj grę</h2><ol style="margin:0 0 14px;padding-left:22px;line-height:1.5"></ol><p>Bez pobierania pliku. Po pierwszym uruchomieniu gra zapisze się w telefonie (ok. 120 MB), więc najlepiej zrób to na Wi-Fi.</p><div class="row"><button class="main">GOTOWE</button></div></div>';
+    okno.innerHTML = '<div class="card"><h2>Zainstaluj grę</h2><ol style="margin:0 0 14px;padding-left:22px;line-height:1.5"></ol><p>Bez pobierania pliku. Po pierwszym uruchomieniu gra zapisze się w telefonie (ok. 180 MB), więc najlepiej zrób to na Wi-Fi.</p><div class="row"><button class="main">GOTOWE</button></div></div>';
     kroki.forEach(function (k) { var li = document.createElement('li'); li.textContent = k; okno.querySelector('ol').append(li); });
     okno.querySelector('button').onclick = zamknij; document.body.append(okno);
   }
